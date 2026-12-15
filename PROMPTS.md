@@ -1,6 +1,6 @@
 # Prompt log
 
-Every prompt passed to Claude in this project, in order. API keys are redacted. Prompts 1-8 were backfilled by hand; later ones are appended automatically by `log_prompt.py` (a `UserPromptSubmit` hook in `.claude/settings.json`).
+Every prompt passed to Claude in this project, in order. API keys are redacted. Prompts 1-8 were backfilled by hand; later ones are appended by `log_prompt.py` (Claude Code `UserPromptSubmit` hook) and/or by the agent each turn. Material decisions go in `DECISIONS.md`. After each prompt: update both logs, then commit and push.
 
 ### Prompt 1
 
@@ -178,3 +178,21 @@ Every prompt passed to Claude in this project, in order. API keys are redacted. 
 ### 2026-12-15 12:35
 
 > [REDACTED]
+
+### 2026-12-15 16:05
+
+> Build multi agent coding sustem so that it will have follwing agents -
+> Frontend agent -UI and UX
+> Backend agent 
+> Data Modeling Agent - schemas & SQL Code ( do not use an ORM)
+> Web fetching agent for reading updated documentation for APIs
+> product architect + product designer agent 
+> Refactoring agent 
+> QA test generation agent
+>  
+> build the backend and product architect + designer agent 
+> only build me the prompt for these agents and nothing else.
+
+### 2026-12-15 16:05
+
+> for every prompt that we write, note that to a file, note every decision to another file and commit and push after every prompt.

@@ -1,0 +1,16 @@
+---
+description: After every user prompt, log prompt + decisions, then commit and push
+alwaysApply: true
+---
+
+# Log prompts, decisions, commit and push
+
+At the end of every turn that responds to a user prompt, do all three — do not wait to be asked:
+
+1. **Prompt log** — Append the user's prompt (redact API keys / secrets) to `PROMPTS.md`, using the same blockquote style as existing entries. Prefer `python3 log_prompt.py` with hook-style JSON on stdin, or an equivalent append. Do not skip this even if Claude Code hooks also run.
+
+2. **Decision log** — Append material decisions from this turn to `DECISIONS.md` (why, not a full changelog). Skip only if the turn made no decisions (pure Q&A with no choices). One dated section or bullets under today's date.
+
+3. **Commit and push** — Stage relevant project files (never `.env` or secrets), commit with a short message tied to the prompt, and push to `origin`. You may use `python3 autopush.py` when it fits, or the normal git + push flow. If push needs auth/network permissions, request them.
+
+Order: finish the user's requested work → update `PROMPTS.md` and `DECISIONS.md` → commit → push.
